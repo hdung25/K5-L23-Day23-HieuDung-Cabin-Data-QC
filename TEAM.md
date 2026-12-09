@@ -1,7 +1,7 @@
 # Nhóm Day 23 · Cabin Data QC
 
 - Tên nhóm: HieuDung
-- Level/lớp: (điền Level/lớp Coach công bố)
+- Level/lớp: L2
 - URL fork public: https://github.com/hdung25/K5-L23-Day23-HieuDung-Cabin-Data-QC
 
 | MSSV | Họ và tên | Phần việc | Người kiểm chéo |
