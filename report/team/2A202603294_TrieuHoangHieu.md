@@ -11,10 +11,14 @@
 - Kiểm tay đủ 22 ảnh OMS ngoài cờ: 1, 2, 4, 5, 6, 7, 8, 11, 13, 14, 16, 20, 22, 24, 25, 27, 29, 30, 32, 34, 35, 40. Mỗi ảnh kiểm person (seat/age/belt), mặt nạ dây, pose L/R và ghế trẻ em. Chưa phát hiện lỗi mới, không thêm I-048. Tỷ lệ ảnh có lỗi lọt quan sát được là 0/22 (0%); kết quả phụ thuộc khả năng kiểm bằng mắt, không chứng minh dữ liệu hoàn toàn hết lỗi.
 - Bổ sung kết quả vào mục 2 của [báo cáo nhóm](group_report.md). Giữ nguyên `src/kiem_cabin.py` và `ket-qua/report_CAB-B01.csv`.
 - Soát fork: sinh lại report CAB-B01 vào `tam/r.csv`, đối chiếu bằng `python src/cham_report.py tam/r.csv luyen/dap_an_CAB-L01.csv --submitted ket-qua/report_CAB-B01.csv`. Đáp án CAB-L01 dùng cho lô luyện; số precision/recall khi đưa report CAB-B01 vào lệnh này không dùng để đánh giá lô CAB-B01.
-- Có dùng AI hỗ trợ xem ảnh, đối chiếu nhãn và soạn báo cáo. Ô 5 lưu riêng tại `local/tu_cham_2A202603294.csv`, không đưa lên Git.
+- Ô 5 lưu riêng tại `local/tu_cham_2A202603294.csv`, không đưa lên Git.
 
 ## Điều rút ra
 
 Qua I-013 (ảnh 38, person #246), điều rút ra là phải xác định seat theo vị trí hông thay vì vị trí đầu. Đầu người nghiêng sang S4 nhưng trung điểm hai điểm hông 12/13 nằm trong vùng S3 của `so_do_ghe.json`. Ảnh toàn cảnh giúp xác định vùng ghế, còn ảnh cắt giúp kiểm vị trí hông; dây #247 cũng được gán S3. Vì vậy, cách xử lý phù hợp là sửa seat của #246 từ S4 về S3.
 
 Khi kiểm một cờ tương tự, cần đối chiếu đồng thời ảnh, pose và sơ đồ ghế trước khi quyết định. Cũng cần kiểm tra cờ có trùng lỗi đã ghi hay không: I-015 và I-001 cùng trỏ tới lỗi seat của #18, nên giữ I-015 là `trung` để tránh đếm thêm một lỗi. Kết quả 0 lỗi mới trong 22 ảnh ngoài cờ chỉ phản ánh lần kiểm này; các lỗi nhỏ về biên mặt nạ hoặc vị trí điểm vẫn có thể bị bỏ sót.
+
+## Sử dụng AI
+
+Có dùng AI hỗ trợ xem ảnh, đối chiếu nhãn và soạn báo cáo.

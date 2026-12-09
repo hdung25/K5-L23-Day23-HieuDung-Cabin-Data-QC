@@ -26,15 +26,22 @@ Thay đổi so với bản gốc:
   - Cùng lỗi bị báo nhiều lần: cab_1004 92-109 có 1 cờ `su_kien_vs_frame` và 2 cờ `ear_vs_nhan`. cab_1001 có cờ sự kiện lệch và cờ thiếu sự kiện. Cờ `lech_kich_ban` của cab_1003 và cab_1007 trùng I-018 và I-022. Cờ `seat_theo_hong` ann=18 và ann=107 trùng I-001 và I-014.
 - Trong số đã mở, **không có cờ nào là ca hợp lệ** → precision ước lượng ≈ **100%** theo lỗi (mỗi cờ đều trỏ tới một lỗi thật, có cờ trùng).
 - Ca "cờ đúng nhưng sửa khác chỗ": **I-019** cab_1003 154-171. Ở đây EAR thấp nhưng mắt mở, kính bị lóa nên điểm mattrai bị kéo dẹt. Cần sửa điểm Bài 3 và giữ nhãn `eye=open`. Ngược lại, ở **I-020** cab_1004 92-109 mắt nhắm thật nên sửa nhãn.
-- Kiểm chéo OMS ngày 09/12/2026: đối chiếu I-001…I-015 (`nguoi_xu_ly=Hieu`) bằng ảnh xuất từ `python src/xem.py oms lo/CAB-B01 <image_id>` với ảnh cắt trong `ket-qua/issue/`; kiểm thêm JSON/CSV cho mặt nạ trùng và trạng thái pose. Giữ nguyên 14 dòng `loi_that` và I-015 `trung` với I-001; không đổi quyết định hoặc việc cần làm.
-- Mẫu kiểm tay ngoài cờ: **22/22 ảnh OMS đã xem, 0 lỗi mới phát hiện; tỷ lệ ảnh có lỗi lọt quan sát được = 0/22 (0%)**. Đây là toàn bộ 22 ảnh OMS chưa bị cờ của lô, chưa đủ để khẳng định không còn lỗi hoặc suy rộng sang DMS/hồ sơ. Đã kiểm person (seat/age/belt), mặt nạ dây, pose L/R (L = trái ảnh = số lẻ) và ghế trẻ em. Danh sách ảnh: **1, 2, 4, 5, 6, 7, 8, 11, 13, 14, 16, 20, 22, 24, 25, 27, 29, 30, 32, 34, 35, 40**. Không thêm I-048 vì chưa thấy lỗi mới.
-  - Các mẫu hợp lệ đã đối chiếu thêm:
-  - Ghế trẻ em trống ở ảnh 10 (S3), 18 (S5), 37 (S4), 39 (S4) là hợp lệ. Bản rule đầu cờ cả 4 ghế. Nhóm đã sửa rule để chỉ cờ khi phần trên ghế có tương phản cao (có vật thể).
-  - cab_1006 119-190 ngẩng đầu (DMS-06), mắt thấp hơn mũi là hợp lệ, nên không xuất cờ `thu_tu_doc`.
-  - cab_2019 có ghi chú "GPS tắt khi thu" là hợp lệ. 54 dòng synthetic không có phiếu cũng hợp lệ.
-  - cab_1005 talk 20-139 và 230-319: MAR dao động, không phải ngáp.
-  - Mở thêm các person, belt và pose khác trong 18 ảnh OMS đã xem, không thấy lỗi mới.
-  - Trong 22 ảnh bổ sung: ảnh 7 có người lớn và trẻ cùng S3 là ngoại lệ hợp lệ; ảnh 14 và 25 có trẻ được gán person cùng seat với child_seat; ảnh 29 chỉ thấy đầu, belt=unknown và đã có UNCERTAIN_SCOPE. Không tính các ca này là lỗi.
+- Kiểm chéo OMS (Triệu Hoàng Hiếu, 09/12/2026):
+  - Đối chiếu I-001…I-015 bằng ảnh xuất từ `python src/xem.py oms lo/CAB-B01 <image_id>` và ảnh cắt trong `ket-qua/issue/`.
+  - Kiểm thêm JSON/CSV cho mặt nạ trùng và trạng thái pose.
+  - Kết quả: giữ nguyên 14 dòng `loi_that` và I-015 `trung` với I-001; không đổi quyết định hay việc cần làm.
+- Mẫu kiểm tay ngoài cờ (các mục không bị cờ):
+  - **OMS: đã xem cả 22/22 ảnh không bị cờ, không thấy lỗi mới (0/22).**
+    - Danh sách ảnh: 1, 2, 4, 5, 6, 7, 8, 11, 13, 14, 16, 20, 22, 24, 25, 27, 29, 30, 32, 34, 35, 40.
+    - Mỗi ảnh kiểm person (seat/age/belt), mặt nạ dây, pose L/R (L = trái ảnh = số lẻ) và ghế trẻ em.
+    - Các ca hợp lệ gặp trong lúc kiểm, không tính là lỗi:
+      - Ảnh 7: người lớn bế trẻ cùng S3.
+      - Ảnh 14 và 25: trẻ ngồi trong ghế trẻ em, có person cùng seat.
+      - Ảnh 29: chỉ thấy đầu, belt=unknown, đã ghi UNCERTAIN_SCOPE.
+  - Ghế trẻ em trống ở ảnh 10 (S3), 18 (S5), 37 (S4), 39 (S4) là hợp lệ. Bản rule đầu cờ cả 4 ghế này; nhóm đã sửa để rule chỉ cờ khi phần trên ghế có tương phản cao (có vật thể).
+  - DMS: cab_1006 frame 119-190 ngẩng đầu theo kịch bản DMS-06, mắt thấp hơn mũi là hợp lệ, nên script không xuất cờ `thu_tu_doc`. cab_1005 frame 20-139 và 230-319 có MAR dao động đúng nhãn talk, không phải ngáp.
+  - Hồ sơ: cab_2019 ghi chú "GPS tắt khi thu" là hợp lệ vì không có toạ độ. 54 dòng synthetic không có phiếu cũng hợp lệ.
+  - Ước lượng lỗi lọt: OMS 0/22 ảnh. Đây chỉ là những gì quan sát được bằng mắt: lỗi nhỏ ở biên mặt nạ hoặc vị trí điểm vẫn có thể bị bỏ sót. Phần DMS và hồ sơ mới kiểm mẫu, chưa xem toàn bộ.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
 - **Loại lỗi script không thấy được:**
@@ -69,3 +76,14 @@ Thay đổi so với bản gốc:
   3. Chia lại tập: P002 vào một tập, synthetic về train.
   4. Rework 45 lỗi nhãn theo `issue_list.csv`. Chạy lại `kiem_cabin.py` và chỉ phát hành khi hết cờ mức cao ở phần bắt buộc.
   5. Lên kế hoạch thu thêm clip đeo khẩu trang cho các ô nang_gat, dem_ir và ham.
+
+---
+
+### Sử dụng AI
+
+Nhóm dùng Claude Code (Anthropic) để hỗ trợ:
+- Viết code cho các quy tắc trong `src/kiem_cabin.py`.
+- Chạy script và xuất ảnh/frame để xem cờ.
+- Soạn nháp `issue_list.csv` và báo cáo này.
+
+Quy tắc lấy từ guideline Day 21–22, không để AI tự đoán. Không đưa ảnh mặt thật hay dữ liệu cá nhân thật vào AI; dữ liệu của lab là mô phỏng. Chi tiết prompt và kết quả thử nằm trong `ket-qua/prompt_ai.md`.
