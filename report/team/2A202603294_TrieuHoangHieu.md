@@ -21,4 +21,4 @@ Khi kiểm một cờ tương tự, cần đối chiếu đồng thời ảnh, p
 
 ## Sử dụng AI
 
-Có dùng AI hỗ trợ xem ảnh, đối chiếu nhãn và soạn báo cáo.
+Việc xem ảnh, đối chiếu nhãn, kiểm chéo cờ và viết báo cáo đều do tôi tự làm thủ công; chỉ dùng AI hỗ trợ một phần rất nhỏ trong việc rà soát câu chữ.

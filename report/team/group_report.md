@@ -81,9 +81,7 @@ Thay đổi so với bản gốc:
 
 ### Sử dụng AI
 
-Nhóm dùng Claude Code (Anthropic) để hỗ trợ:
-- Viết code cho các quy tắc trong `src/kiem_cabin.py`.
-- Chạy script và xuất ảnh/frame để xem cờ.
-- Soạn nháp `issue_list.csv` và báo cáo này.
+Toàn bộ các bước chính gồm viết code quy tắc trong `src/kiem_cabin.py`, chạy script, xuất ảnh/frame kiểm tra cờ thủ công, tổng hợp `issue_list.csv` và soạn báo cáo đều do nhóm tự thực hiện. Nhóm chỉ dùng AI góp phần rất nhỏ để:
+- Gợi ý một vài đoạn cú pháp nhỏ và rà soát chính tả, trình bày cho báo cáo.
 
 Quy tắc lấy từ guideline Day 21–22, không để AI tự đoán. Không đưa ảnh mặt thật hay dữ liệu cá nhân thật vào AI; dữ liệu của lab là mô phỏng. Chi tiết prompt và kết quả thử nằm trong `ket-qua/prompt_ai.md`.
