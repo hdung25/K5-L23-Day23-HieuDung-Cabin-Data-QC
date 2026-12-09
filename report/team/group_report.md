@@ -26,13 +26,15 @@ Thay đổi so với bản gốc:
   - Cùng lỗi bị báo nhiều lần: cab_1004 92-109 có 1 cờ `su_kien_vs_frame` và 2 cờ `ear_vs_nhan`. cab_1001 có cờ sự kiện lệch và cờ thiếu sự kiện. Cờ `lech_kich_ban` của cab_1003 và cab_1007 trùng I-018 và I-022. Cờ `seat_theo_hong` ann=18 và ann=107 trùng I-001 và I-014.
 - Trong số đã mở, **không có cờ nào là ca hợp lệ** → precision ước lượng ≈ **100%** theo lỗi (mỗi cờ đều trỏ tới một lỗi thật, có cờ trùng).
 - Ca "cờ đúng nhưng sửa khác chỗ": **I-019** cab_1003 154-171. Ở đây EAR thấp nhưng mắt mở, kính bị lóa nên điểm mattrai bị kéo dẹt. Cần sửa điểm Bài 3 và giữ nhãn `eye=open`. Ngược lại, ở **I-020** cab_1004 92-109 mắt nhắm thật nên sửa nhãn.
-- Mẫu kiểm tay ngoài cờ, gồm các mục không bị cờ:
+- Kiểm chéo OMS ngày 09/12/2026: đối chiếu I-001…I-015 (`nguoi_xu_ly=Hieu`) bằng ảnh xuất từ `python src/xem.py oms lo/CAB-B01 <image_id>` với ảnh cắt trong `ket-qua/issue/`; kiểm thêm JSON/CSV cho mặt nạ trùng và trạng thái pose. Giữ nguyên 14 dòng `loi_that` và I-015 `trung` với I-001; không đổi quyết định hoặc việc cần làm.
+- Mẫu kiểm tay ngoài cờ: **22/22 ảnh OMS đã xem, 0 lỗi mới phát hiện; tỷ lệ ảnh có lỗi lọt quan sát được = 0/22 (0%)**. Đây là toàn bộ 22 ảnh OMS chưa bị cờ của lô, chưa đủ để khẳng định không còn lỗi hoặc suy rộng sang DMS/hồ sơ. Đã kiểm person (seat/age/belt), mặt nạ dây, pose L/R (L = trái ảnh = số lẻ) và ghế trẻ em. Danh sách ảnh: **1, 2, 4, 5, 6, 7, 8, 11, 13, 14, 16, 20, 22, 24, 25, 27, 29, 30, 32, 34, 35, 40**. Không thêm I-048 vì chưa thấy lỗi mới.
+  - Các mẫu hợp lệ đã đối chiếu thêm:
   - Ghế trẻ em trống ở ảnh 10 (S3), 18 (S5), 37 (S4), 39 (S4) là hợp lệ. Bản rule đầu cờ cả 4 ghế. Nhóm đã sửa rule để chỉ cờ khi phần trên ghế có tương phản cao (có vật thể).
   - cab_1006 119-190 ngẩng đầu (DMS-06), mắt thấp hơn mũi là hợp lệ, nên không xuất cờ `thu_tu_doc`.
   - cab_2019 có ghi chú "GPS tắt khi thu" là hợp lệ. 54 dòng synthetic không có phiếu cũng hợp lệ.
   - cab_1005 talk 20-139 và 230-319: MAR dao động, không phải ngáp.
   - Mở thêm các person, belt và pose khác trong 18 ảnh OMS đã xem, không thấy lỗi mới.
-  - Tổng cộng khoảng 12 mục, thấy 0 lỗi → ước lượng lỗi lọt thấp. Mẫu còn nhỏ và chưa xem 22 ảnh OMS không có cờ.
+  - Trong 22 ảnh bổ sung: ảnh 7 có người lớn và trẻ cùng S3 là ngoại lệ hợp lệ; ảnh 14 và 25 có trẻ được gán person cùng seat với child_seat; ảnh 29 chỉ thấy đầu, belt=unknown và đã có UNCERTAIN_SCOPE. Không tính các ca này là lỗi.
 
 ## 3. Rủi ro đã biết (nói thật phần còn lọt)
 - **Loại lỗi script không thấy được:**
